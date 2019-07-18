@@ -19,8 +19,9 @@ AttributeError: 'Legend' object has no attribute 'draggable'
 'Legend' object has no attribute 'draggable'
 
 ## 原因：api并无此方法
-## 修改方法：查看API文档
-https://matplotlib.org/3.1.0/api/legend_api.html
+## 修改方法：
+查看API文档https://matplotlib.org/3.1.0/api/legend_api.html
+### 修改代码：注：仅在Pycharm环境下修改tensorflowvisu.py, 在conda环境下不需修改
  #legend.draggable(True)
         legend.set_draggable(True)
 
