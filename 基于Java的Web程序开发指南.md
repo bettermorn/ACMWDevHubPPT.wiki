@@ -21,9 +21,9 @@ http://maven.apache.org/download.cgi
 ![Maven配置图](http://devhub.cn/uploadimg/IDEAMavenConfig.png)
 
 解释如下：
-Maven home directory: 选择maven所在目录
-建立repository ：例如：/Users/jane/.m3/repository
-User settings file： 在文件中做以下相应修改
+> Maven home directory: 选择maven所在目录
+> 建立repository ：例如：/Users/jane/.m3/repository
+> User settings file： 在文件中做以下相应修改
 `<localRepository>/Users/jane/.m3/repository</localRepository>`
 
 # Tomcat服务器
