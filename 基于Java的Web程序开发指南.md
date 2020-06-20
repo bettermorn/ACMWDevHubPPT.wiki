@@ -18,7 +18,7 @@ IDE配置通常包括
 可使用IDEA内置的Maven，但是阅读pom.xml, 发现程序的Maven compiler plugin 版本小于IDEA内置版本，需选用相应版本，可在此下载。
 http://maven.apache.org/download.cgi
 配置如下图所示
-https://github.com/bettermorn/ACMWDevHubPPT/blob/master/UploadImg/IDEA%E9%85%8D%E7%BD%AEMaven.png
+![Maven配置图](http://devhub.cn/uploadimg/IDEAMavenConfig.png)
 解释如下：
 Maven home directory: 选择maven所在目录
 建立repository ：例如：/Users/jane/.m3/repository
