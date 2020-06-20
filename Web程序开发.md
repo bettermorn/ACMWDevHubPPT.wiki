@@ -22,7 +22,7 @@ https://github.com/bettermorn/ACMWDevHubPPT/blob/master/UploadImg/IDEA%E9%85%8D%
 Maven home directory: 选择maven所在目录
 建立repository ：例如：/Users/jane/.m3/repository
 User settings file： 在文件中做以下相应修改
-<localRepository>/Users/jane/.m3/repository</localRepository>
+`<localRepository>/Users/jane/.m3/repository</localRepository>`
 
 # Tomcat服务器
 Tomcat版本依赖于Java版本
