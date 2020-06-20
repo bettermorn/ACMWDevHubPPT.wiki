@@ -16,5 +16,8 @@ IDE配置通常包括
 * 应用服务器
 # Tomcat服务器
 Tomcat版本依赖于Java版本
+# 常见编译问题
+Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project apc-online-webapp: Fatal error compiling
 
+检查JDK版本是否匹配
 
