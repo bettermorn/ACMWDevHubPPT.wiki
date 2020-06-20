@@ -25,7 +25,7 @@ http://maven.apache.org/download.cgi
 解释如下：
 * Maven home directory: 选择maven所在目录
 * 建立repository ：例如：/Users/jane/.m3/repository
-* User settings file： 在文件中做以下相应修改
+* User settings file： 选择Maven home directory/conf/settings.xml，并且在文件中做以下相应修改
 * `<localRepository>/Users/jane/.m3/repository</localRepository>`
 
 # Tomcat服务器
