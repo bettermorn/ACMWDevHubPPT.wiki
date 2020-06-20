@@ -19,6 +19,7 @@ IDE配置通常包括
 http://maven.apache.org/download.cgi
 配置如下图所示
 ![Maven配置图](http://devhub.cn/uploadimg/IDEAMavenConfig.png)
+
 解释如下：
 Maven home directory: 选择maven所在目录
 建立repository ：例如：/Users/jane/.m3/repository
