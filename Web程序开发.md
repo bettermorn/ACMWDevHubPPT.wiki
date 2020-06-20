@@ -20,4 +20,6 @@ Tomcat版本依赖于Java版本
 Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project apc-online-webapp: Fatal error compiling
 
 检查JDK版本是否匹配
-
+# 运行过程
+* 1. 用Maven编译war包  clean compile package install
+* 2. 将war部署到tomcat 服务器上
