@@ -28,3 +28,7 @@ File->Project Structures->Project Settings->Project->Project SDK
 为简化部署步骤，可在tomcat server配置下增加Maven步骤及启动浏览器，一次运行Tomcat Server即可完成编译及部署的全部过程。
 # 调试方法
 在Java代码中设置断点， Run->Debug XXX
+
+# Java 调用C++
+采用JNI
+https://docs.oracle.com/javase/8/docs/technotes/guides/jni/spec/jniTOC.html
