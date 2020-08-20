@@ -29,5 +29,5 @@ Do you think that question will work well?  How could some folks share their res
 # 5 Daoxu Chen
 ## From Knowledge to Competency – Bringing Changes into Computer Education in Chin
 ##  
-# 8 John
-## 
+# 8 John Impagliazzo (IEEE Fellow and Life Member, ACM Distinguished Educator, Hofstra University, US)
+## Competency and Program Accreditation
