@@ -29,5 +29,12 @@ Do you think that question will work well?  How could some folks share their res
 # 5 Daoxu Chen
 ## From Knowledge to Competency – Bringing Changes into Computer Education in Chin
 ##  
+
+# 6 Alison Clear
+## 
+## questions
+* CC2020 project team members come from different country .how the team collaborate different ideas from different country?
 # 8 John Impagliazzo (IEEE Fellow and Life Member, ACM Distinguished Educator, Hofstra University, US)
 ## Competency and Program Accreditation
+### questions
+* what is difference between competency and accreditation?
