@@ -16,11 +16,12 @@ Do you think that question will work well?  How could some folks share their res
 5.  I've looked at some of your other research, and it seems you've found that clicker data tells you a lot about students in your class.  Can you say more?
 6.  Has this work led to any follow-on research projects?
 7. PI方法在实施过程中会不会遇到困难，比如一些学生不善交流不能有效展开讨论，一些老师的课堂掌控能力不强不能有效组织等，对具体实施有什么建议，如何保证能达到您这样的提升效果？
-
+* Will the PI method encounter difficulties in the implementation process, for example, some students are not good at communicating and cannot effectively start discussions, and some teachers have weak classroom control ability and cannot organize effectively, etc.
+Do you have any suggestions for specific implementation, and how to ensure that you can achieve your improvement effect?
 8. 我们学校的大学计算机基础课程面向所有学生，主要内容包括计算机领域知识和Python编程，大部分学生之前仅简单使用过计算机，没有编程经验，对于该课，在教学方法等方面您有什么建议吗？
-
+* Our school’s university computer basic courses are open to all students. The main content includes computer domain knowledge and Python programming. Most students have only used computers briefly before and have no programming experience. Do you have any suggestions on teaching methods for this course?
 9. 看您的一些对比实验持续了十多年，非常有说服力。这是先定计划再针对性地进行实验，还是仅仅是从过去十余年的数据中发现一些规律？对开展教学实验有什么建议？
-
+* Some of your comparative experiments have lasted for more than ten years and are very convincing. Is this a plan first and then a targeted experiment, or is it just to discover some patterns from the data of the past ten years? Any suggestions for conducting teaching experiments?
 #  3 Steven I. Gordon:ACM SIGHPC Education Chair, Ohio State University, US
 ## Challenges Facing Education in Computer
 ## Questions
