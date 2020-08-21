@@ -18,6 +18,7 @@ Do you think that question will work well?  How could some folks share their res
 
 #  3 Steven I. Gordon:ACM SIGHPC Education Chair, Ohio State University, US
 ## Challenges Facing Education in Computer
+## Questions
 
 # 4 Jenny:ACM SIGCSE China Secretary, National University of Defense Technology, China
 ## Practice on Competency-based HPC Education
@@ -26,7 +27,7 @@ Do you think that question will work well?  How could some folks share their res
 ## Questions
 * What are the specific changes compared to before?What are the specific results?
 * How to train skills? What is the teaching activity? What is the learning activity?
-
+* How to train disposition? is there any detailed examples?
 # 5 Daoxu Chen
 ## From Knowledge to Competency – Bringing Changes into Computer Education in Chin
 ##  
