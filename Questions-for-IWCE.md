@@ -24,7 +24,9 @@ Do you think that question will work well?  How could some folks share their res
 ## Practice on Competency-based HPC Education
 
 
-##
+## Questions
+* What are the specific changes compared to before?What are the specific results?
+* How to train skills? What is the teaching activity? What is the learning activity?
 
 # 5 Daoxu Chen
 ## From Knowledge to Competency – Bringing Changes into Computer Education in Chin
@@ -34,6 +36,8 @@ Do you think that question will work well?  How could some folks share their res
 ## 
 ## questions
 * CC2020 project team members come from different country .how the team collaborate different ideas from different country?
+* In CC2020 project，How to distinguish between different students who want to engage in academic research and develop in industry in the future？
+* 
 # 8 John Impagliazzo (IEEE Fellow and Life Member, ACM Distinguished Educator, Hofstra University, US)
 ## Competency and Program Accreditation
 ### questions
