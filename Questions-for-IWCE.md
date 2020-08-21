@@ -15,6 +15,11 @@ Do you think that question will work well?  How could some folks share their res
 4.  You've made a pretty strong claim that how we teach impacts who gets to succeed.  That seems to put the responsibility on the faculty, not the students, but they clearly have a role in whether they succeed or not.  Can you clarify what you mean?  
 5.  I've looked at some of your other research, and it seems you've found that clicker data tells you a lot about students in your class.  Can you say more?
 6.  Has this work led to any follow-on research projects?
+7. PI方法在实施过程中会不会遇到困难，比如一些学生不善交流不能有效展开讨论，一些老师的课堂掌控能力不强不能有效组织等，对具体实施有什么建议，如何保证能达到您这样的提升效果？
+
+8. 我们学校的大学计算机基础课程面向所有学生，主要内容包括计算机领域知识和Python编程，大部分学生之前仅简单使用过计算机，没有编程经验，对于该课，在教学方法等方面您有什么建议吗？
+
+9. 看您的一些对比实验持续了十多年，非常有说服力。这是先定计划再针对性地进行实验，还是仅仅是从过去十余年的数据中发现一些规律？对开展教学实验有什么建议？
 
 #  3 Steven I. Gordon:ACM SIGHPC Education Chair, Ohio State University, US
 ## Challenges Facing Education in Computer
@@ -28,6 +33,9 @@ Do you think that question will work well?  How could some folks share their res
 * What are the specific changes compared to before?What are the specific results?
 * How to train skills? What is the teaching activity? What is the learning activity?
 * How to train disposition? is there any detailed examples?
+* HPC courses are usually offered for senior undergraduates and postgraduates, and there are certain requirements for students. Similarly, the requirements for teachers are high, and teachers with HPC development and research experience are usually required. Your report also mentioned that there is training for HPC teachers. What are the main problems that trainers encounter in the training of teachers? What are the main problems encountered by teachers participating in the training?
+* I think The HPC education involves the training of two types of engineers, engineers who manufacture HPC systems and engineers who use HPC systems. Unlike other universities, I think these two types of engineers are both very important to our university. So, do you think of the training of these two types of engineers should have some differences? Where are their respective focuses? Do you have some suggestions to improve the training quality?
+* In my opinion, experiments or practical courses are very important to the computer programming courses. What suggestions do you have for the selection of experiment topics and difficulty arrangement for the beginners' programming course? In the group experiments, how to ensure that each member can devote himself and everyone will gain the fair evaluation score?
 # 5 Daoxu Chen
 ## From Knowledge to Competency – Bringing Changes into Computer Education in Chin
 ##  
