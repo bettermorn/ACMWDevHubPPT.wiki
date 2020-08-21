@@ -1,4 +1,4 @@
-# Adrienne Decker: ACM SIGCSE Chair, University of Buffalo, US
+# 1 Adrienne Decker: ACM SIGCSE Chair, University of Buffalo, US
 ##  Improving Performance in Introductory Programming Courses
 ##  Questions
 * What are the difficulties in implementation? How to overcome these difficulties?
