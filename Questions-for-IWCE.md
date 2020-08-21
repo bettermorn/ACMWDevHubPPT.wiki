@@ -1,8 +1,7 @@
 # Adrienne Decker: ACM SIGCSE Chair, University of Buffalo, US
 ##  Improving Performance in Introductory Programming Courses
-## 
-
-
+##  Questions
+* What are the difficulties in implementation? How to overcome these difficulties?
 # 2 Leo Porter ACM SIGCSE Secretary, University of California, San Diego, US
 ## How We Teach Impacts Who Gets To Succeed in Computing
 ### My question to the audience
