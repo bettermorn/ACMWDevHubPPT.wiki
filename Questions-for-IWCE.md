@@ -39,14 +39,23 @@ Do you have any suggestions for specific implementation, and how to ensure that 
 * In my opinion, experiments or practical courses are very important to the computer programming courses. What suggestions do you have for the selection of experiment topics and difficulty arrangement for the beginners' programming course? In the group experiments, how to ensure that each member can devote himself and everyone will gain the fair evaluation score?
 # 5 Daoxu Chen
 ## From Knowledge to Competency – Bringing Changes into Computer Education in Chin
-##  
+##  Questions
+* How can we turn knowledge-based teaching to competency-oriented teaching so as to meet the requirement of IT personnel？ 
+* What is challenge for teachers when implementing competency-oriented teaching?
+* China has been using AI greatly to solve problems. Has competency based teaching had a big role in this? Also are a few excellent problem solvers sufficient and should much teaching effort be expended on teaching these problem solvers with excellent potential?
 
 # 6 Alison Clear
-## 
+## Educating Tomorrows Computing Professionals: Know What, Know How, and Know Why
 ## questions
+* is cc2020 the successor of cc2005?
 * CC2020 project team members come from different country .how the team collaborate different ideas from different country?
 * In CC2020 project，How to distinguish between different students who want to engage in academic research and develop in industry in the future？
-* 
+> In the CC2020 project we are loking to Bachelor level computing. If students stay on and go for a Masters, your question will become very relevant.,. My practicve in many cultures teaches me that successful professionals often move from academis to industry and VV
+* how to quantify the level of competency? Is it a single-value metric or a vector of numerical metrics?
+# 7 Ming Zhang
+## Practical Ability Cultivation from the Perspective of Global Computing Education
+## questions
+* Competitiveness of Peking and Tsinghua universities for entry as a student is very high. Competency requirements for IT graduates will vary widely. Should there be suggested competencies that can be obtained in shorter studies, for example for 2 year colleges or vocational schools to help fill some of the new jobs?
 # 8 John Impagliazzo (IEEE Fellow and Life Member, ACM Distinguished Educator, Hofstra University, US)
 ## Competency and Program Accreditation
 ### questions
