@@ -32,14 +32,13 @@ http://maven.apache.org/download.cgi
 Tomcat版本依赖于Java版本
 # 常见编译问题
 * 1. Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project apc-online-webapp: Fatal error compiling
-检查maven配置是否正确。
+> * 原因： JDK版本不匹配
+> * 解决办法：检查JDK版本是否匹配  File->Project Structures->Project Settings->Project->Project SDK
 * 2. java.lang.RuntimeException: java.lang.reflect.InvocationTargetException
 	at org.jetbrains.idea.maven.server.Maven3XServerEmbedder.<init>(Maven3XServerEmbedder.java:245)
 > * IDE：IDEA 2020.2.2
-> * 原因：
-> * 修正方法：IDEA->Preferences->Build ->Build Tools->Maven home diretory: Bundled (Maven 3)
-检查JDK版本是否匹配
-File->Project Structures->Project Settings->Project->Project SDK
+> * 原因：Maven配置不正确
+> * 修正方法：检查maven配置是否正确。IDEA->Preferences->Build ->Build Tools->Maven home diretory: Bundled (Maven 3)
 # 运行过程及配置方法
 * 1. 用Maven编译war包  clean compile package install
 在IDEA中增加Maven任务，Run->Edit Configurations->+ ---->Maven  
