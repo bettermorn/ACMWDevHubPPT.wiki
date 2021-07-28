@@ -13,6 +13,6 @@ There will be differences between college education and the needs of industry em
 本演讲重点介绍高性能计算(HPC)教育的一般领域以及它即将转变为基于胜任力的学习。2021年尤其重要，因为全世界都在期待百亿亿次超级计算的突破。同时，ACM、IEEE和其他国际组织最近也发布了2020计算课程体系规范(CC2020)报告。CC2020项目及其报告的意义在于，相对于基于知识的学习它提倡基于胜任力的学习。因此，2021年是HPC和CC2020相融合的合适时机。本报告将解释一些高性能计算的成功和当前在高性能计算教育的活动。然后他将解释胜任力框架，并对比基于胜任力的学习和基于知识的学习。HPC教育与基于胜任力的学习在时间上的趋同促使了HPC教育对胜任力的需求。报告提出了对前进道路的建议以及这种融合可能面临的挑战。
 ## 问题
 1. 请能给出HPC学科一个胜任力描述的例子，包括title，statement，knowledge-skills pair and disposition.Section 4.2.5
-2. 能否结合实际教学，解释一两个disposition的例子？
 1. Please give an example of competency description for HPC discipline, including title, statement, knowledge-skills pair and disposition. refer to CC2020 Section 4.2.5
-2. Can you explain one or two examples of disposition in combination with actual teaching?
+2. 能否结合实际教学，解释一两个disposition的例子？
+2. Can you explain one or two examples of disposition in combination with teaching?
