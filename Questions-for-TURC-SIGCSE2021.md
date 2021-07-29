@@ -7,7 +7,10 @@
 Will the minimum and maximum required by each discipline level change with the development of theory and technology?
 2. 大学教育和行业员工需求之间会存在差异，如何利用这个可视化工具平衡大学生的发展和未来职业的要求？
 There will be differences between college education and the needs of industry employees. How to use the visualization tool to balance the development of bachelor students and the requirements of future careers?
-
+3. 对应PPT的P10:Data Science已经考虑加入到CC规范中了，那人工智能AI是否也会考虑引入？规范是否有计划更多体现学科交叉融合，引导非计算机学科的专业如何选择一些计算机基础的课程？
+Data Science has been considered to be added to the CC report, so will artificial intelligence AI also be considered? Does the report have plans to reflect more interdisciplinary integration, and how to guide non-computer majors to choose some fundamental computer courses?
+4.（对应PPT的P29）在这个可视化的工具中，各个指标的量化分值是如何确定的？
+In this visual tool, how to determine the quantitative score of each indicator?
 # 2.高性能计算和基于胜任力的教育
 ## 摘要
 本演讲重点介绍高性能计算(HPC)教育的一般领域以及它即将转变为基于胜任力的学习。2021年尤其重要，因为全世界都在期待百亿亿次超级计算的突破。同时，ACM、IEEE和其他国际组织最近也发布了2020计算课程体系规范(CC2020)报告。CC2020项目及其报告的意义在于，相对于基于知识的学习它提倡基于胜任力的学习。因此，2021年是HPC和CC2020相融合的合适时机。本报告将解释一些高性能计算的成功和当前在高性能计算教育的活动。然后他将解释胜任力框架，并对比基于胜任力的学习和基于知识的学习。HPC教育与基于胜任力的学习在时间上的趋同促使了HPC教育对胜任力的需求。报告提出了对前进道路的建议以及这种融合可能面临的挑战。
@@ -16,3 +19,5 @@ There will be differences between college education and the needs of industry em
 Please give an example of competency description for HPC discipline, including title, statement, knowledge-skills pair and disposition. refer to CC2020 Section 4.2.5
 2. 能否结合实际教学，解释一两个disposition的例子？
 Can you explain one or two examples of disposition in combination with teaching?
+3. 对应PPT第21页：Disposition作为一种Human Attribute是可培养/塑造的吗？如果是，又该以何种形式或方法来培养塑造呢，能否举一个例子说明。
+As a kind of Human Attribute, is Disposition cultivable/shapeable? If so, what form or method should be used to cultivate and shape? Please give an example to illustrate the form or method.
