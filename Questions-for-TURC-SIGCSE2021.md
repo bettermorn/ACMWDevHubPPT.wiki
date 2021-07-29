@@ -9,7 +9,7 @@ Will the minimum and maximum required by each discipline level change with the d
 There will be differences between college education and the needs of industry employees. How to use the visualization tool to balance the development of bachelor students and the requirements of future careers?
 3. 对应PPT的P10:Data Science已经考虑加入到CC规范中了，那人工智能AI是否也会考虑引入？规范是否有计划更多体现学科交叉融合，引导非计算机学科的专业如何选择一些计算机基础的课程？
 Data Science has been considered to be added to the CC report, so will artificial intelligence AI also be considered? Does the report have plans to reflect more interdisciplinary integration, and how to guide non-computer majors to choose some fundamental computer courses?
-4.（对应PPT的P29）在这个可视化的工具中，各个指标的量化分值是如何确定的？
+4. 对应PPT的P29：在这个可视化的工具中，各个指标的量化分值是如何确定的？
 In this visual tool, how to determine the quantitative score of each indicator?
 # 2.高性能计算和基于胜任力的教育
 ## 摘要
