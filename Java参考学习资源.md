@@ -31,7 +31,7 @@ https://github.com/melan0228/studyNote/wiki/Basics,-how-to-reduce-the-occurrence
 * Google Java Style Guide   https://google.github.io/styleguide/javaguide.html
 * Code Conventions for the Java TM Programming Language   https://www.oracle.com/technetwork/java/codeconvtoc-136057.html
 * Google Java Programming Practices  https://google.github.io/styleguide/javaguide.html#s6-programming-practices
-* 阿里巴巴Java开发手册（嵩山版）.pdf  https://github.com/alibaba/p3c/blob/master/Java开发手册（嵩山版）.pdf
+* 阿里巴巴Java开发手册及插件  (https://github.com/alibaba/p3c)
 
 ### 质量监测指标
 #### 指标体系
