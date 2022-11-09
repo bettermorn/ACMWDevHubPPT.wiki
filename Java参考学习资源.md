@@ -6,10 +6,10 @@
 * Java学习书单：软硬技能皆有  https://bbs.csdn.net/topics/601213958
 
 
-# 学习网站
+# 学习网站及参考
 ## 疑问解答
 * https://stackoverflow.com/
-* 
+* 参考 [基于Java的Web程序开发指南](https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%9F%BA%E4%BA%8EJava%E7%9A%84Web%E7%A8%8B%E5%BA%8F%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)
 
 ## Java基础知识
 * 参考书籍《Java编程思想》（中文版） https://github.com/apachecn/thinking-in-java-zh
