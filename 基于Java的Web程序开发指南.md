@@ -19,7 +19,7 @@ IDE配置通常包括
 http://maven.apache.org/download.cgi
 配置如下图所示
 
-![Maven配置图](http://devhub.cn/uploadimg/IDEAMavenConfig.png)
+![Maven配置图](https://github.com/bettermorn/ACMWDevHubPPT/blob/master/UploadImg/IDEAMavenConfig.png)
 
 
 解释如下：
