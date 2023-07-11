@@ -14,7 +14,8 @@
 * DJango，参考  https://www.djangoproject.com/
 * 快速开始
 > * https://www.djangoproject.com/start/
-> * Writing your first Django app, part 1：https://docs.djangoproject.com/en/3.2/intro/tutorial01/
+> * https://docs.djangoproject.com/en/4.2/#first-steps
+> * Writing your first Django app, part 1：https://docs.djangoproject.com/en/4.2/intro/tutorial01/
 ## 前端展示
 ### home.html
 静态页面
