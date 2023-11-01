@@ -73,6 +73,7 @@ views.py 包含所有页面事件处理的结果以及一些主要方法
 2. 3 Simple Ways to Download Files With Python  https://betterprogramming.pub/3-simple-ways-to-download-files-with-python-569cb91acae6
 # 代码
 ## 代码结构
+https://github.com/bettermorn/ACMWDevHubPPT/blob/master/UploadImg/%E5%B7%A5%E5%85%B7%E5%B9%B3%E5%8F%B0%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84.png
 ![代码结构和说明](https://github.com/bettermorn/ACMWDevHubPPT/blob/master/UploadImg/%E5%B7%A5%E5%85%B7%E5%B9%B3%E5%8F%B0%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84.png)
 ## 依赖环境
 * django
