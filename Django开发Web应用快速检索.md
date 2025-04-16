@@ -16,6 +16,10 @@ views.py
 ### request 为 POST
 
 # 前端控件Bootstrap、JQuery
+
+https://getbootstrap.com/
+https://jquery.com/
+
 ## 可访问权限
 {% csrf_token %}
 ## 使用Modal dialog
@@ -63,3 +67,6 @@ jquery.dataTables，但不要拘泥此控件，有时候自己写会更有效率
 # 调试方法
 ## 控制台打印信息
 console.log(response)
+
+
+
