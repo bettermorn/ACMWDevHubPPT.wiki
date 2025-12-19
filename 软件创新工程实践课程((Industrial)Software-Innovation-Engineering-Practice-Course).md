@@ -213,4 +213,55 @@ GitHub地址：https://github.com/docdoku/docdoku-plm
 
 Demo地址：https://docdokuplm.net/
 
+English Version
+# The Difference Between Products and Projects
+* [Why Build Tech Products Instead of Projects?](https://www.bilibili.com/video/BV12H4y1S7s8/)
+# Introduction
+## Past Innovation Competition Information
+https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%8E%86%E5%B9%B4%E5%88%9B%E6%96%B0%E6%AF%94%E8%B5%9B%E4%BF%A1%E6%81%AF
+## Innovation Engineering Practice Course: Technical References
+* Reference Links
+https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%88%9B%E6%96%B0%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8% AF%BE%E7%A8%8B%EF%BC%9A%E6%8A%80%E6%9C%AF%E5%8F%82%E8%80%83
+## Preliminary Preparation for the Innovation Engineering Practice Course
+### Identify problems you wish to solve or technologies you want to utilize, building up theoretical knowledge, technical skills, and stamina :)
+0. Project Value
+* Commercial Value: Attract paying customers
+* Social Value: Solve societal issues like cognitive decline in the elderly or attention training for youth.
+* Special Note: Avoid being a mere API wrapper—don't just call LLM APIs or other services. Integrate software engineering principles and algorithmic knowledge.
+1. Project Format
+* Game Design: Reference https://product.dangdang.com/29772991.html Algorithms Made Simple: Fun Games for Easy Learning and Practice
+Full-color printing, 22 engaging game projects for learning through play; 25 classic algorithms illustrated with diagrams and animations for clarity; includes video tutorials, source code, and PPTs. Teacher Tong Jing's videos: https://space.bilibili.com/652060948
+Chapter summaries with code downloads and PPTs: https://zhuanlan.zhihu.com/p/716378782
+* Internet Applications: Reference app stores, various web applications, WeChat mini-programs, etc.
+* Industrial Software
+
+2. How to identify problems and create projects?
+* [【Practical Guide】Summer Break: Identifying Problems and Creating Projects【1】Overall Planning](https://mp.csdn.net/mp_blog/creation/editor/118069070)
+* [【Practical Guide】Summer Break: Identifying Problems and Creating Projects【2】Recognizing and Defining Problems](https://mp.csdn.net/mp_blog/creation/editor/118069130)
+* [【Practical Guide】Summer Break: Finding Problems, Creating Projects【3】Developing and Using Models](https://mp.csdn.net/mp_blog/creation/editor/118069242)
+
+See student projects below
+* https://apps.apple.com/cn/app/staysleep-%E7%9D%A1%E7%9D%80%E4%BA%86-%E7%86%AC%E5%A4%9C%E7%83%AD%E5%8A%9B%E5%9B%BE-% E7%9D%A1%E7%9C%A0%E8%AE%A1%E6%97%B6%E5%99%A8/id1640290061
+
+* CourseTable, Yale University's course selection platform, is an unofficial platform developed and maintained by Yale undergraduate students to help Yale students browse and manage courses more efficiently. Project link: https://coursetable.com/, Code repository: https://github.com/coursetable, Produced by a Yale undergraduate team. 
+* https://github.com/StoneT2000 Student projects
+* https://github.com/facebook/docusaurus Student-maintained projects
+3. What technologies are used?
+See [Innovation Engineering Practice Course: Technology Reference](https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%88%9B%E6%96%B0%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8%AF%BE% E7%A8%8B%EF%BC%9A%E6%8A%80%E6%9C%AF%E5%8F%82%E8%80%83)
+* Web applications
+* Low-code platforms: Odoo secondary development
+* CAE software, simulation
+* Virtual reality, augmented reality, WebXR
+* Data analysis
+* AI-related: Computer Vision, Recommendation Algorithms, Natural Language Processing, Graph Databases, Knowledge Graphs, etc.
+* Blockchain-related: On-chain Integration, Evidence Storage
+* Industrial Software: Production Planning Software Frepple Customization, **Open-Source CAD Customization** Reference:https://bbs.csdn.net/topics/617910381
+
+
+### Tool Preparation GitHub Student Developer Pack
+Reference https://education.github.com/pack https://education.github.com/pack/join
+Am I eligible to get the Student Developer Pack?
+If you’re a student aged 13+ and enrolled in a degree or diploma-granting course of study, the GitHub Student Developer Pack is for you. All you need is a school-issued email address and/or official, dated proof of enrollment. For more information about the application process and what documents we accept, please [read our docs on applying](https://docs.github.com/en/ education/explore-the-benefits-of-teaching-and-learning-with-github-education/github-global-campus-for-students/apply-to-github-global-campus-as-a-student).
+### Reference Linkshttps://github.com/bettermorn/ACMWDevHubPPT/wiki/% GitHub Global Campus Student Program Pre-Program Report
+
 
