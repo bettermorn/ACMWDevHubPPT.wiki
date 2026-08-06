@@ -78,7 +78,10 @@ https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%88%9B%E6%96%B0%E5%B7%A5%E7%
 参考 https://education.github.com/pack https://education.github.com/pack/join
 Am I eligible to get the Student Developer Pack?
 If you’re a student aged 13+ and enrolled in a degree or diploma-granting course of study, the GitHub Student Developer Pack is for you. All you need is a school-issued email address and/or official, dated proof of enrollment. For more information about the application process and what documents we accept, please [read our docs on applying](https://docs.github.com/en/education/explore-the-benefits-of-teaching-and-learning-with-github-education/github-global-campus-for-students/apply-to-github-global-campus-as-a-student).
-### 参考链接https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%88%9B%E6%96%B0%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8%AF%BE%E7%A8%8B%E5%89%8D%E6%9C%9F%E5%87%86%E5%A4%87
+### 参考链接
+[创新工程实践课程前期准备](
+https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%88%9B%E6%96%B0%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8%AF%BE%E7%A8%8B%E5%89%8D%E6%9C%9F%E5%87%86%E5%A4%87)
+
 ## 创新工程实践营项目汇报内容
 * 包括幻灯片展示、Demo展示和回答问题
 * 参考链接https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E5%88%9B%E6%96%B0%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E8%90%A5%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%8A%A5%E5%86%85%E5%AE%B9
