@@ -1077,3 +1077,363 @@ React 做 AI Agent 应用的项目结构，相比传统 Web 应用，核心差�
 1. **`lib/sseClient.ts` + `streamParser.ts`** —— 处理流式通信，这是最容易踩坑也最核心的一层；
 2. **`features/agent-trace/`** —— Agent 思考与工具调用过程的可视化，是"Agent应用"区别于普通"聊天机器人"的标志性模块；
 3. **`chatStore` 的高频局部更新设计** —— 流式场景下的性能优化思路（逐 token 更新单条消息，而非整个消息列表）。
+
+# React + LangGraph/AutoGen AI Agent 项目结构详解（案例说明）
+
+下面以一个具体案例——**"智能研究助手"（AI Research Copilot）**——来说明如何组织 React 前端 + LangGraph（或 AutoGen）后端的 AI Agent 项目。这个案例具备代表性：支持多轮对话、工具调用（联网搜索、代码执行、文档检索）、流式输出、人工审核（Human-in-the-Loop）、多智能体协作（规划者/执行者/审核者），能覆盖大多数真实项目会遇到的结构性问题。
+
+
+
+## 一、整体架构概览
+
+```
+┌─────────────────────────────┐        HTTP/SSE/WebSocket        ┌──────────────────────────────┐
+│          前端 (React)         │ ───────────────────────────────▶ │        后端 (FastAPI)          │
+│  - 对话界面 / 流式渲染         │ ◀─────────────────────────────── │  - Agent 编排 (LangGraph/AutoGen)│
+│  - 工具调用可视化             │                                   │  - 工具层 (Tools)               │
+│  - 人工审核/中断交互           │                                   │  - 记忆/状态存储 (Checkpoint)   │
+│  - 状态管理 (Zustand/Redux)   │                                   │  - LLM 调用层 (OpenAI/Claude等) │
+└─────────────────────────────┘                                   └──────────────────────────────┘
+                                                                                │
+                                                                                ▼
+                                                                  ┌──────────────────────────┐
+                                                                  │  向量库 / 数据库 / 外部API  │
+                                                                  │ (Pinecone/PGVector/搜索引擎)│
+                                                                  └──────────────────────────┘
+```
+
+**核心设计原则：**
+- 前后端彻底解耦，前端只负责"渲染状态流"，不包含任何 Agent 逻辑。
+- 后端用 LangGraph（图状态机）或 AutoGen（多智能体对话）来编排 Agent，并通过流式协议（SSE 或 WebSocket）把中间步骤（思考、工具调用、工具结果）实时推给前端。
+- Agent 的"状态"（state/checkpoint）独立于请求生命周期持久化，支持多轮对话、中断恢复、人工审核。
+
+
+
+## 二、后端结构（LangGraph 版本）
+
+LangGraph 的核心是"状态图"：节点（Node）代表一次 LLM 调用或工具调用，边（Edge）决定流转逻辑，State 是在节点间传递的共享数据结构。
+
+```
+backend/
+├── app/
+│   ├── main.py                     # FastAPI 入口，挂载路由、CORS、生命周期事件
+│   ├── api/
+│   │   ├── routes_chat.py          # /chat/stream  接收用户消息，触发 Agent 执行并以 SSE 方式返回
+│   │   ├── routes_session.py       # 会话管理：创建/查询/删除会话
+│   │   └── routes_hitl.py          # Human-in-the-Loop：接收人工审核/修改的恢复请求
+│   │
+│   ├── agent/
+│   │   ├── graph.py                # 核心：StateGraph 定义，节点与边的编排
+│   │   ├── state.py                # TypedDict/Pydantic 定义的 AgentState（messages, plan, tool_results...）
+│   │   ├── nodes/
+│   │   │   ├── planner_node.py     # 规划节点：拆解用户任务为子任务
+│   │   │   ├── researcher_node.py  # 执行节点：调用搜索/检索工具
+│   │   │   ├── coder_node.py       # 执行节点：生成并运行代码
+│   │   │   ├── reviewer_node.py    # 审核节点：校验结果是否满足要求
+│   │   │   └── responder_node.py   # 汇总节点：生成最终回答
+│   │   ├── edges/
+│   │   │   └── routing.py          # 条件边逻辑：根据 state 决定下一步走向哪个节点
+│   │   └── checkpoint.py           # 持久化：使用 SqliteSaver/PostgresSaver 保存 state，支持断点续跑
+│   │
+│   ├── tools/
+│   │   ├── web_search.py           # 封装 Tavily/Serper 等搜索 API
+│   │   ├── code_executor.py        # 沙箱代码执行工具
+│   │   ├── vector_retriever.py     # RAG 检索工具（连接向量库）
+│   │   └── tool_registry.py        # 工具注册表，供 LLM function-calling 使用
+│   │
+│   ├── llm/
+│   │   ├── providers.py            # 封装 OpenAI/Anthropic/本地模型的统一调用接口
+│   │   └── prompts/
+│   │       ├── planner_prompt.py
+│   │       ├── researcher_prompt.py
+│   │       └── reviewer_prompt.py
+│   │
+│   ├── memory/
+│   │   ├── short_term.py           # 会话内记忆（对话历史裁剪、压缩）
+│   │   └── long_term.py            # 跨会话记忆（用户画像、历史摘要，存入向量库）
+│   │
+│   ├── streaming/
+│   │   └── sse_emitter.py          # 把 LangGraph 的 stream_events 转换成前端可读的 SSE 事件格式
+│   │
+│   └── config.py                   # 环境变量、模型参数配置
+│
+├── tests/
+│   ├── test_graph.py
+│   └── test_tools.py
+│
+├── requirements.txt
+└── Dockerfile
+```
+
+### 关键代码片段（graph.py）
+
+```python
+from langgraph.graph import StateGraph, END
+from app.agent.state import AgentState
+from app.agent.nodes import planner_node, researcher_node, coder_node, reviewer_node, responder_node
+
+workflow = StateGraph(AgentState)
+
+workflow.add_node("planner", planner_node)
+workflow.add_node("researcher", researcher_node)
+workflow.add_node("coder", coder_node)
+workflow.add_node("reviewer", reviewer_node)
+workflow.add_node("responder", responder_node)
+
+workflow.set_entry_point("planner")
+
+workflow.add_conditional_edges(
+    "planner",
+    lambda state: state["next_step"],   # 根据规划结果决定走向
+    {"research": "researcher", "code": "coder"}
+)
+
+workflow.add_edge("researcher", "reviewer")
+workflow.add_edge("coder", "reviewer")
+
+workflow.add_conditional_edges(
+    "reviewer",
+    lambda state: "pass" if state["approved"] else "retry",
+    {"pass": "responder", "retry": "planner"}
+)
+
+workflow.add_edge("responder", END)
+
+graph = workflow.compile(checkpointer=checkpoint.get_saver(), interrupt_before=["responder"])
+```
+
+`interrupt_before=["responder"]` 就是实现**人工审核**的关键——图会在 responder 节点前暂停，等待 `/hitl` 接口传入人工决定后再 `graph.update_state()` 恢复执行。
+
+
+
+## 三、后端结构（AutoGen 版本）
+
+AutoGen 的核心不是"图"，而是"多个 Agent 之间的对话"（GroupChat / Conversable Agent），适合强调"角色扮演式协作"的场景。
+
+```
+backend/
+├── app/
+│   ├── main.py
+│   ├── api/
+│   │   └── routes_chat.py          # 触发 GroupChatManager，流式返回每个 Agent 的发言
+│   │
+│   ├── agents/
+│   │   ├── agent_factory.py        # 统一创建各类 ConversableAgent 的工厂
+│   │   ├── user_proxy.py           # UserProxyAgent：代表用户，可执行代码/工具（human_input_mode 控制是否需要人工确认）
+│   │   ├── planner_agent.py        # 规划者 Agent
+│   │   ├── researcher_agent.py     # 研究者 Agent（挂载搜索工具）
+│   │   ├── coder_agent.py          # 程序员 Agent（挂载代码执行工具）
+│   │   ├── critic_agent.py         # 评审 Agent，负责挑错、打回
+│   │   └── group_chat.py           # GroupChat + GroupChatManager 编排多 Agent 对话顺序
+│   │
+│   ├── tools/                      # 与 LangGraph 版本类似，供 Agent 注册为 function/tool
+│   │   ├── web_search.py
+│   │   └── code_executor.py
+│   │
+│   ├── streaming/
+│   │   └── autogen_stream_adapter.py  # 监听 AutoGen 的消息回调，转换为 SSE 事件
+│   │
+│   ├── memory/
+│   │   └── conversation_store.py    # 保存群聊历史，支持会话恢复
+│   │
+│   └── config.py
+│
+├── requirements.txt
+└── Dockerfile
+```
+
+### 关键代码片段（group_chat.py）
+
+```python
+from autogen import GroupChat, GroupChatManager
+from app.agents import planner_agent, researcher_agent, coder_agent, critic_agent, user_proxy
+
+agents = [user_proxy, planner_agent, researcher_agent, coder_agent, critic_agent]
+
+groupchat = GroupChat(
+    agents=agents,
+    messages=[],
+    max_round=12,
+    speaker_selection_method="auto",   # 由 LLM 动态决定下一个发言的 Agent
+)
+
+manager = GroupChatManager(groupchat=groupchat, llm_config=llm_config)
+
+def run_task(user_input: str, session_id: str):
+    user_proxy.initiate_chat(manager, message=user_input)
+    # 每条消息通过注册的 hook 实时推送给 SSE adapter
+```
+
+**LangGraph vs AutoGen 的结构性差异：**
+
+| 维度 | LangGraph | AutoGen |
+|---|---|---|
+| 编排模型 | 显式状态图（节点+边），流程可控、可视化 | 多智能体对话（群聊），流程相对"涌现式" |
+| 适合场景 | 流程确定、需要精确控制/回溯/中断的任务 | 角色协作、头脑风暴式、不强求固定流程的任务 |
+| 状态管理 | 内置 Checkpointer，天然支持持久化与断点续跑 | 需要额外封装 conversation_store 来做持久化 |
+| 人工介入 | `interrupt_before/after` 原生支持 | 通过 `UserProxyAgent(human_input_mode=...)` 实现 |
+| 前端对接难度 | 中等（需要把 state diff 转成事件流） | 略高（需要监听消息回调并归类角色） |
+
+
+
+## 四、前端结构（React）
+
+无论后端用 LangGraph 还是 AutoGen，前端结构基本一致，因为前端只消费"事件流"，不关心后端具体用什么编排框架。
+
+```
+frontend/
+├── src/
+│   ├── main.tsx
+│   ├── App.tsx
+│   │
+│   ├── api/
+│   │   ├── client.ts                # Axios/fetch 封装，统一加 Header、错误处理
+│   │   ├── chatStream.ts            # 封装 SSE/WebSocket 连接，解析事件（token/tool_call/tool_result/interrupt）
+│   │   └── types.ts                 # 与后端约定的事件/消息类型（强烈建议用 OpenAPI 或 zod 做契约校验）
+│   │
+│   ├── store/                       # 全局状态（Zustand 或 Redux Toolkit）
+│   │   ├── chatStore.ts             # 对话消息列表、流式增量更新逻辑
+│   │   ├── agentStore.ts            # Agent 执行状态（当前节点/当前发言 Agent、是否在等待人工审核）
+│   │   └── sessionStore.ts          # 会话列表、当前会话 id
+│   │
+│   ├── components/
+│   │   ├── chat/
+│   │   │   ├── ChatWindow.tsx
+│   │   │   ├── MessageBubble.tsx    # 区分：用户消息 / AI 回答 / Agent 思考过程（可折叠）
+│   │   │   └── StreamingCursor.tsx  # 打字机效果光标
+│   │   │
+│   │   ├── agent-trace/
+│   │   │   ├── AgentTimeline.tsx    # 可视化展示 LangGraph 节点流转 or AutoGen 多角色对话时间线
+│   │   │   ├── ToolCallCard.tsx     # 展示某次工具调用的输入/输出（可展开 JSON）
+│   │   │   └── PlanView.tsx         # 展示 Planner 拆出的子任务清单及完成状态
+│   │   │
+│   │   ├── hitl/
+│   │   │   └── ApprovalPanel.tsx    # 人工审核面板：批准/拒绝/修改后继续
+│   │   │
+│   │   └── common/
+│   │       ├── Sidebar.tsx          # 会话列表
+│   │       └── Markdown.tsx         # 渲染 LLM 返回的 Markdown/代码块
+│   │
+│   ├── hooks/
+│   │   ├── useChatStream.ts         # 封装建立连接、累积 token、处理中断事件的逻辑
+│   │   └── useAgentEvents.ts        # 解析不同事件类型并分发给对应 store
+│   │
+│   └── pages/
+│       ├── ChatPage.tsx
+│       └── SessionHistoryPage.tsx
+│
+├── package.json
+└── vite.config.ts
+```
+
+### 关键代码片段（前端消费 SSE 流）
+
+```typescript
+// hooks/useChatStream.ts
+export function useChatStream(sessionId: string) {
+  const appendToken = useChatStore(s => s.appendToken);
+  const setAgentState = useAgentStore(s => s.setState);
+  const setPendingApproval = useAgentStore(s => s.setPendingApproval);
+
+  const send = async (userMessage: string) => {
+    const response = await fetch(`/api/chat/stream?session_id=${sessionId}`, {
+      method: "POST",
+      body: JSON.stringify({ message: userMessage }),
+    });
+    const reader = response.body!.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value);
+
+      for (const line of chunk.split("\n\n")) {
+        if (!line.startsWith("data:")) continue;
+        const event = JSON.parse(line.replace("data:", ""));
+
+        switch (event.type) {
+          case "token":
+            appendToken(event.content);           // 流式文字增量
+            break;
+          case "node_start":                       // LangGraph: 节点开始 / AutoGen: 某 Agent 开始发言
+            setAgentState({ activeNode: event.node });
+            break;
+          case "tool_call":
+            useAgentStore.getState().addToolCall(event.tool, event.args);
+            break;
+          case "interrupt":                         // 需要人工审核
+            setPendingApproval(event.payload);
+            break;
+          case "end":
+            useChatStore.getState().finalizeMessage();
+            break;
+        }
+      }
+    }
+  };
+
+  return { send };
+}
+```
+
+### 关键代码片段（人工审核恢复执行）
+
+```typescript
+// components/hitl/ApprovalPanel.tsx
+async function approve(sessionId: string, decision: "approve" | "reject", edits?: string) {
+  await fetch(`/api/hitl/resume`, {
+    method: "POST",
+    body: JSON.stringify({ session_id: sessionId, decision, edits }),
+  });
+  // 后端收到后调用 graph.update_state(...) 并 graph.stream(None, ...) 从中断点继续执行
+}
+```
+
+
+## 五、前后端事件协议约定（关键粘合层）
+
+这是整个项目能否跑通的关键，建议显式定义一套事件 Schema（无论 LangGraph 还是 AutoGen 都统一转换成这套协议）：
+
+```json
+{ "type": "node_start", "node": "researcher" }
+{ "type": "token", "content": "根据最新资料显示..." }
+{ "type": "tool_call", "tool": "web_search", "args": {"query": "2026年AI Agent发展趋势"} }
+{ "type": "tool_result", "tool": "web_search", "result": [...] }
+{ "type": "interrupt", "payload": {"reason": "需要确认执行代码", "pending_action": {...}} }
+{ "type": "error", "message": "..." }
+{ "type": "end" }
+```
+
+LangGraph 版本的实现方式：在 `sse_emitter.py` 里用 `graph.astream_events(...)` 监听 `on_chain_start`、`on_tool_start`、`on_chat_model_stream` 等事件，映射成上述协议。
+
+AutoGen 版本的实现方式：给每个 Agent 注册 `register_reply` 回调或使用 `on_message` hook，在每次消息产生时映射成上述协议。
+
+
+
+## 六、部署架构简图
+
+```
+┌────────────┐   Nginx/CDN   ┌────────────┐
+│  React SPA │ ─────────────▶│  静态资源   │
+└────────────┘                └────────────┘
+       │ API 请求（/api/*）
+       ▼
+┌─────────────────────┐
+│ FastAPI (Uvicorn/    │──▶ Redis（会话态/限流）
+│ Gunicorn, 多worker）  │──▶ Postgres（LangGraph Checkpoint / 会话历史）
+└─────────────────────┘──▶ 向量数据库（RAG）
+       │
+       ▼
+  LLM Provider (OpenAI/Anthropic/本地vLLM)
+```
+
+容器化时通常用 `docker-compose` 把 `frontend`、`backend`、`postgres`、`redis`、`vector-db` 编排在一起，生产环境再拆到 Kubernetes。
+
+
+
+## 七、小结：选型建议
+
+- **任务流程相对固定、需要严谨的状态控制、断点恢复、审核节点** → 优先选 **LangGraph**，项目结构围绕"节点/边/状态"组织。
+- **任务更偏向多角色协作、头脑风暴、不要求严格流程、希望利用 Agent 间自由对话涌现出更优方案** → 优先选 **AutoGen**，项目结构围绕"Agent 角色定义 + GroupChat 编排"组织。
+- 两者的**前端结构几乎可以复用**，核心是前端与后端之间约定好统一的流式事件协议，这样切换/混用编排框架时前端代码改动极小。
