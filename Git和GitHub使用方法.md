@@ -1,3 +1,38 @@
+# 开发中使用GitHub的方法
+
+## IDE连接GitHub
+
+- Python: Pycharm/Spyder
+- Java: IDEA/Eclipse/Android Studio
+- C++:Visual Studio/VS Code, etc. 在VS Code中查看代码local history，参考
+[How to view the Git History in Visual Studio Code](https://bobbyhadz.com/blog/view-vscode-local-history) 即查看timeline，open changes. 
+
+## GitHub Desktop
+- [GitHub Desktop 使用文档](https://docs.github.com/en/desktop)
+
+# Git参考
+- 理解代码版本控制https://gitee.com/progit/    以及https://git-scm.com/book/zh/v2  
+- 参考视频 [Git详解](https://www.bilibili.com/video/BV1Gv421i7wW) [『教程』一看就懂！Github基础教程](https://www.bilibili.com/video/BV1hS4y1S7wL) 以及其他视频 [github仓库中创建目录](https://www.bilibili.com/video/BV1re411k7qS)
+- 具体细节[Git学习手册](https://git-scm.com/book/zh/v2/%E8%B5%B7%E6%AD%A5-Git-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F)
+
+# 用GitHub做敏捷开发软件项目管理
+[用GitHub做敏捷开发软件项目管理](https://github.com/bettermorn/ACMWDevHubPPT/wiki/%E7%94%A8GitHub%E5%81%9A%E6%95%8F%E6%8D%B7%E5%BC%80%E5%8F%91%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86)
+
+
+# 如何使用VCS建立代码仓库并使用
+
+1. 一位开发者在github建立仓库
+
+2. 在IDE里连接到仓库，通常可以使用https方式，较为简单，需要用github/gitee用户名和密码。VCS菜单有响应功能。也可以直接在command窗口用命令行 git clone https://,,,,.git/，然后用IDE打开项目。
+3. 每个开发者分别在自己的IDE里提交(push)代码或者文档。
+4. 其他开发者在IDE获取(pull)最新代码。
+5. 所有开发者在IDE完成(push/pull)操作。
+6. 开发者在自己的IDE查看仓库更新历史。
+7. 注意：
+* 解决冲突问题。
+* 只能建一个仓库。
+
+
 # Git 使用与分支管理规范
 
 **版本**：v1.0  
